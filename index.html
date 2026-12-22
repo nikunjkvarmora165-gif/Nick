@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Special Birthday Gift — A Promise From My Queen</title>
+    <meta
+      name="description"
+      content="A heartfelt birthday letter and 22 special promises for my 22nd year of life — A Promise From My Queen."
+    />
+    <meta property="og:title" content="My Special Birthday Gift — A Promise From My Queen" />
+    <meta
+      property="og:description"
+      content="21 Years of Memories, 22 Beautiful Promises and a Lifetime of Dreams to Fulfil Together."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#24131D" />
+
+    <!-- Elegant editorial serif & clean sans-serif fonts with local fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Optional inline SVG favicon so no missing-favicon requests occur -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2324131D'/%3E%3Cpath d='M32 50s-18-11.2-18-24a10.2 10.2 0 0 1 18-6.4A10.2 10.2 0 0 1 50 26c0 12.8-18 24-18 24z' fill='%23C8A26A'/%3E%3C/svg%3E"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#letter">Skip to letter</a>
+
+    <!-- Floating ambient petal & sparkle canvas -->
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+    <!-- Burst confetti canvas fallback (works offline even without CDN) -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+    <!-- Interactive romantic birthday tap-burst canvas (fires on any touch/click anywhere) -->
+    <canvas id="tap-burst-canvas" data-testid="tap-burst-canvas" data-tap-burst-count="0" aria-hidden="true"></canvas>
+
+    <!-- Single-row 3-zone header -->
+    <header class="site-header" id="site-header">
+      <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+      <div class="header-inner">
+        <a href="#top" class="brand-wordmark">A Promise From My Queen</a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="#letter">Letter</a>
+          <a href="#promises">22 Promises</a>
+          <a href="#my-vows">My Vows</a>
+          <a href="#future-dreams">Dreams</a>
+          <a href="#open-when">Letters</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn-header"
+            data-open-gift
+            aria-label="Open my birthday letter"
+          >
+            Read My Letter
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="menu-bar"></span>
+            <span class="menu-bar"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" aria-label="Birthday greeting">
+        <div class="hero-media" id="hero-media">
+          <div class="media-fallback hero-fallback" aria-hidden="true"></div>
+          <img
+            src="./assets/hero-birthday.jpg"
+            alt="An ivory birthday cake adorned with blush rose petals and glowing champagne-gold candles in warm candlelight"
+            class="hero-img"
+            fetchpriority="high"
+            referrerpolicy="no-referrer"
+            loading="eager"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-crown" aria-hidden="true">
+            <svg viewBox="0 0 64 36" width="44" height="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 29L11 10l12 10 9-14 9 14 12-10 5 19H6z" />
+              <path d="M10 33h44" />
+              <circle cx="32" cy="4" r="1.8" fill="currentColor" stroke="none" />
+              <circle cx="10" cy="8" r="1.6" fill="currentColor" stroke="none" />
+              <circle cx="54" cy="8" r="1.6" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+
+          <p class="hero-kicker">
+            <span>Celebrating My 22nd Birthday</span>
+            <span class="sep" aria-hidden="true">&middot;</span>
+            <span>A Promise From My Queen</span>
+          </p>
+
+          <h1 class="hero-title">My Special Birthday Gift</h1>
+
+          <p class="hero-subtitle">
+            On my 22nd birthday, all I wish for is <em>22 heartfelt promises</em> from my Queen &mdash; for a lifetime of dreams together.
+          </p>
+
+          <div class="hero-cta-wrap">
+            <button
+              type="button"
+              class="btn-primary"
+              id="open-gift-btn"
+              data-open-gift
+            >
+              Open My Birthday Wish
+            </button>
+          </div>
+
+          <p class="hero-meta" id="hero-greeting-meta">
+            <span>21 Years of Memories</span>
+            <span class="sep" aria-hidden="true">&middot;</span>
+            <span>22 Beautiful Promises</span>
+            <span class="sep" aria-hidden="true">&middot;</span>
+            <span>Forever Yours</span>
+          </p>
+        </div>
+
+        <a href="#letter" class="hero-scroll-cue" aria-label="Scroll to read the birthday letter">
+          <span>Read My Letter</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </a>
+      </section>
+
+      <!-- Opening Letter Section -->
+      <section class="section letter-section" id="letter" aria-labelledby="letter-heading">
+        <div class="container split-layout letter-layout">
+          <div class="letter-prose">
+            <p class="section-kicker">Chapter I &middot; The Birthday Letter</p>
+            <h2 class="section-title" id="letter-heading">My Dearest Queen&hellip;</h2>
+            <div class="ornament-rule" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor">
+                <path d="M10 17.5s-7-4.4-7-9.4a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8.1c0 5-7 9.4-7 9.4z" />
+              </svg>
+              <span></span>
+            </div>
+
+            <div class="letter-body" id="letter-typewriter">
+              <p class="lead-paragraph stagger-line">
+                🥹❤️ On my birthday, I want to ask you for something very special...
+              </p>
+
+              <p class="stagger-line">
+                🎁 I don't want any expensive gift, jewellery, clothes or anything materialistic. All I want is <strong>22 beautiful promises from you</strong> and a chance to express everything that is hidden deep inside my heart. 💌🫶
+              </p>
+
+              <p class="stagger-line">
+                🌸 First of all, I want you to ALWAYS stay happy! 😊💖 I want you to achieve great success in your career, work hard, build your own identity and fulfil every single dream you have ever seen. 🚀🌟
+              </p>
+
+              <p class="stagger-line">
+                🥺 I know your life has not always been easy. I know how much you struggle and how hard you work. Maybe I cannot understand every situation you go through. Sometimes, I might say something that hurts you without even realising it. But please remember one thing...
+              </p>
+
+              <blockquote class="editorial-quote stagger-line">
+                <p>💝 MY HEART WILL ALWAYS WISH THE BEST FOR YOU. 💝</p>
+              </blockquote>
+
+              <p class="stagger-line">
+                🌈 No matter what people say about you, no matter whose words hurt you or what difficulties come into your life, I want you to become so strong that nobody can steal your happiness, confidence or inner peace. 💪🦋
+              </p>
+
+              <p class="stagger-line">
+                👸 Never underestimate yourself. Never lose hope. Never stop believing in yourself.
+              </p>
+
+              <blockquote class="editorial-quote stagger-line">
+                <p>🫂❤️ AND REMEMBER, I AM ALWAYS WITH YOU, TODAY, TOMORROW AND FOREVER! ❤️🫂</p>
+              </blockquote>
+            </div>
+          </div>
+
+          <figure class="editorial-figure letter-figure reveal-on-scroll">
+            <div class="image-frame frame-portrait">
+              <div class="media-fallback blush-fallback" aria-hidden="true">
+                <svg viewBox="0 0 80 80" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <rect x="10" y="20" width="60" height="40" rx="4" />
+                  <path d="M10 24l30 22 30-22" />
+                </svg>
+              </div>
+              <img
+                src="./assets/letter-envelope.jpg"
+                alt="An ivory cotton love letter envelope sealed with an antique champagne-gold wax seal beside blush rose petals"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <figcaption>Sealed with love, kept in my heart &mdash; for my 22nd year.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- You Are My Queen, My Little World Section -->
+      <section class="section world-section" id="our-world" aria-labelledby="world-heading">
+        <div class="container split-layout world-layout">
+          <figure class="editorial-figure world-figure reveal-on-scroll">
+            <div class="image-frame frame-landscape">
+              <div class="media-fallback plum-fallback" aria-hidden="true">
+                <svg viewBox="0 0 80 80" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <rect x="14" y="34" width="52" height="32" rx="3" />
+                  <rect x="10" y="24" width="60" height="10" rx="2" />
+                  <path d="M40 24v42M40 24c-6-10-18-8-14 0M40 24c6-10 18-8 14 0" />
+                </svg>
+              </div>
+              <img
+                src="./assets/gift-box.jpg"
+                alt="An ivory linen gift box tied with a dusty rose silk ribbon next to pink garden roses and soft golden bokeh"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <figcaption>Not a gift bought in a store &mdash; a world built together.</figcaption>
+          </figure>
+
+          <div class="world-prose reveal-on-scroll">
+            <p class="section-kicker">Chapter II &middot; Our Shared Tomorrow</p>
+            <h2 class="section-title" id="world-heading">
+              You Are My Queen, My Little World
+            </h2>
+
+            <div class="heart-pulse-divider" aria-hidden="true">
+              <span></span>
+              <svg class="pulsing-heart" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              <span></span>
+            </div>
+
+            <div class="prose-stack">
+              <p>
+                🥰 I want to live with you like a little child, without any hesitation, and I want to treat you like my Queen. 👸💗
+              </p>
+              <p>
+                🧸 I want you to feel so comfortable and carefree with me that you never have to think twice before saying or doing anything.
+              </p>
+              <p>
+                🌷 I want you to be free to do whatever makes you happy, follow your heart, live the way you want and enjoy every little moment of your life. 💃🏻🌸
+              </p>
+              <p>
+                💼❤️ I am already working hard today for our tomorrow, so that one day I can support you in fulfilling all your dreams.
+              </p>
+              <p>
+                🎀 I want to give you the freedom to live the life you always wished for. I want to fulfil your little and big wishes and see that beautiful smile on your face every single day. 🥹💞
+              </p>
+
+              <p class="dream-lead">🏡✨ I have a beautiful dream too...</p>
+
+              <p>
+                I want us to build something new and big together. I want us to create something of our own, work hard together, become each other's strength and build a beautiful world where both our dreams belong. 🌍🚀
+              </p>
+              <p>
+                💑 A world where it's just the two of us, our hard work, our success, our happiness and countless beautiful memories. ❤️🧿
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 22 Special Promises Grid Section -->
+      <section class="section promises-section" id="promises" aria-labelledby="promises-heading">
+        <div class="promises-atmosphere" aria-hidden="true">
+          <span class="glow-orb glow-orb-1"></span>
+          <span class="glow-orb glow-orb-2"></span>
+          <span class="glow-orb glow-orb-3"></span>
+        </div>
+        <div class="container promises-container">
+          <header class="promises-header reveal-on-scroll">
+            <p class="section-kicker promises-kicker">Chapter III &middot; The Keepsake Vows</p>
+            <h2 class="section-title promises-title" id="promises-heading">
+              22 Special Promises From My Queen
+            </h2>
+            <p class="section-subtitle promises-subtitle">
+              <em>22 Promises for My 22nd Year of Life</em>
+            </p>
+            <div class="promises-heart-divider" aria-hidden="true">
+              <span></span>
+              <svg class="pulsing-heart" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              <span></span>
+            </div>
+          </header>
+
+          <!-- Functional interactive toolbar for filtering & sealing keepsake vows -->
+          <div class="promises-toolbar" role="region" aria-label="Promise filter and progress controls">
+            <div class="segmented-filter" role="tablist" aria-label="Filter promises by sealed status">
+              <button
+                type="button"
+                role="tab"
+                class="filter-tab is-active"
+                aria-selected="true"
+                data-filter="all"
+              >
+                All <span class="tab-count" id="count-all">22</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="filter-tab"
+                aria-selected="false"
+                data-filter="sealed"
+              >
+                Sealed <span class="tab-count" id="count-sealed">0</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="filter-tab"
+                aria-selected="false"
+                data-filter="unsealed"
+              >
+                Unsealed <span class="tab-count" id="count-unsealed">22</span>
+              </button>
+            </div>
+
+            <div class="progress-group">
+              <span class="progress-label" id="sealed-progress-text" aria-live="polite">
+                0 of 22 promises sealed
+              </span>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="sealed-progress-fill"></div>
+              </div>
+              <button
+                type="button"
+                class="btn-text-action"
+                id="seal-all-btn"
+              >
+                Seal All 22
+              </button>
+            </div>
+          </div>
+
+          <p class="promises-hint">
+            Tap any card to flip it over as a keepsake note, or seal each promise to save your progress on this device.
+          </p>
+
+          <!-- Rendered dynamically by script.js with static noscript fallback below -->
+          <div class="promises-grid" id="promises-grid" data-testid="promises-grid"></div>
+
+          <div class="empty-filter-state" id="empty-filter-state" hidden>
+            <p class="empty-title" id="empty-title">No promises match this filter yet.</p>
+            <button type="button" class="btn-secondary" id="show-all-promises-btn">
+              Show All 22 Promises
+            </button>
+          </div>
+
+          <noscript>
+            <p class="noscript-note">
+              Enable JavaScript for interactive card flips, promise sealing, confetti, and background music.
+            </p>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- Closing Letter & My Only Birthday Wish -->
+      <section class="section closing-section" id="birthday-wish" aria-labelledby="closing-heading">
+        <div class="closing-bg" aria-hidden="true">
+          <div class="media-fallback closing-fallback"></div>
+          <img
+            src="./assets/closing-twilight.jpg"
+            alt="Warm twilight golden glow through sheer ivory silk curtains with drifting rose petals and soft champagne balloons"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+          <div class="closing-scrim"></div>
+        </div>
+
+        <div class="container closing-content">
+          <div class="closing-block reveal-on-scroll">
+            <p class="section-kicker light-kicker">Chapter IV &middot; One Last Thing</p>
+            <h2 class="section-title light-title" id="closing-heading">
+              One Last Thing&hellip; From the Bottom of My Heart
+            </h2>
+
+            <p class="closing-intro">
+              🌟 I want you to become so successful in life that one day you have everything you ever dreamed of. But in the journey of achieving all those dreams, I never want you to lose yourself.
+            </p>
+
+            <ul class="never-lose-list" aria-label="Five things to never lose">
+              <li>Never lose your smile.</li>
+              <li>Never lose your innocence.</li>
+              <li>Never lose that little child living inside your heart.</li>
+              <li>Never stop enjoying the little things.</li>
+              <li>Never forget your worth.</li>
+            </ul>
+
+            <p class="closing-closing-line">
+              🥹 I don't want to change you. I want you to remain the person you are, while becoming the most beautiful and strongest version of yourself. ❤️
+            </p>
+          </div>
+
+          <div class="closing-divider" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 64 36" width="38" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 29L11 10l12 10 9-14 9 14 12-10 5 19H6z" />
+              <path d="M10 33h44" />
+            </svg>
+            <span></span>
+          </div>
+
+          <div class="closing-block wish-block reveal-on-scroll">
+            <h3 class="wish-title">My Only Birthday Wish</h3>
+            <p class="wish-lead">
+              💌 So, on my birthday, I want you to give me all these 22 promises as my special gift.
+            </p>
+
+            <ul class="wish-list" aria-label="Birthday wishes">
+              <li>
+                <span class="wish-num">01</span>
+                <span>❤️ Promise me that you will stay happy.</span>
+              </li>
+              <li>
+                <span class="wish-num">02</span>
+                <span>💪 Promise me that you will stay strong.</span>
+              </li>
+              <li>
+                <span class="wish-num">03</span>
+                <span>🚀 Promise me that you will chase your dreams.</span>
+              </li>
+              <li>
+                <span class="wish-num">04</span>
+                <span>👑 Promise me that you will always believe in yourself.</span>
+              </li>
+              <li>
+                <span class="wish-num">05</span>
+                <span>🫂 And promise me that we will keep supporting each other and building our beautiful future together.</span>
+              </li>
+            </ul>
+
+            <p class="wish-closing">
+              🥹 For me, there could never be a more precious or valuable birthday gift than this.
+            </p>
+          </div>
+
+          <div class="closing-block special-person-block reveal-on-scroll">
+            <h3 class="special-title">You Are My Special Person</h3>
+
+            <div class="special-lines">
+              <p>😊 I WANT TO SEE YOU HAPPY.</p>
+              <p>🌟 I WANT TO SEE YOU SUCCESSFUL.</p>
+              <p>🦋 I WANT TO SEE YOU CONFIDENT.</p>
+              <p>💪 I WANT TO SEE YOU STRONG.</p>
+              <p>👑 I WANT TO SEE YOU SHINING.</p>
+            </div>
+            <p class="special-highlight">
+              🥹 AND MOST IMPORTANTLY, I WANT TO SEE YOU LIVING THE LIFE YOU HAVE ALWAYS DREAMED OF.
+            </p>
+
+            <p class="biggest-dream">
+              💞 MY BIGGEST DREAM IS NOT JUST TO BE SUCCESSFUL IN LIFE, BUT TO SEE BOTH OF US GROWING, SMILING AND ACHIEVING OUR DREAMS TOGETHER. 💞
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter V — My Vows to You -->
+      <section class="section vows-section" id="my-vows" aria-labelledby="vows-heading">
+        <div class="container vows-container">
+          <header class="chapter-header reveal-on-scroll">
+            <p class="section-kicker">Chapter V &middot; Promises From Me</p>
+            <h2 class="section-title" id="vows-heading">My Vows to You</h2>
+            <p class="section-subtitle"><em>10 Promises From My Heart ❤️</em></p>
+            <div class="ornament-rule centered-rule" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor">
+                <path d="M10 17.5s-7-4.4-7-9.4a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8.1c0 5-7 9.4-7 9.4z" />
+              </svg>
+              <span></span>
+            </div>
+            <p class="chapter-intro">
+              Before I ask anything of you, my Queen, here are ten promises from my heart to yours &mdash; vows I mean with every piece of who I am.
+            </p>
+            <p class="vows-progress-line" id="vows-progress-text" aria-live="polite">
+              0 of 10 vows kept close
+            </p>
+          </header>
+
+          <div class="vows-grid" id="vows-grid" data-testid="vows-grid"></div>
+        </div>
+      </section>
+
+      <!-- Chapter VI — Our Future Dreams -->
+      <section class="section dreams-section" id="future-dreams" aria-labelledby="dreams-heading">
+        <div class="container">
+          <header class="chapter-header reveal-on-scroll">
+            <p class="section-kicker">Chapter VI &middot; Someday, Together</p>
+            <h2 class="section-title" id="dreams-heading">Our Future Dreams</h2>
+            <p class="section-subtitle"><em>A Beautiful Life We Will Build Together 🏡</em></p>
+            <div class="heart-pulse-divider centered-rule" aria-hidden="true">
+              <span></span>
+              <svg class="pulsing-heart" viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              <span></span>
+            </div>
+            <p class="chapter-intro">
+              Every dream I carry has your name written beside mine &mdash; a quiet life filled with warmth, hard work, adventure, and love.
+            </p>
+          </header>
+
+          <div class="dreams-grid" id="dreams-grid" data-testid="dreams-grid"></div>
+        </div>
+      </section>
+
+      <!-- Chapter VII — Open When Letters -->
+      <section class="section open-when-section" id="open-when" aria-labelledby="open-when-heading">
+        <div class="promises-atmosphere" aria-hidden="true">
+          <span class="glow-orb glow-orb-1"></span>
+          <span class="glow-orb glow-orb-2"></span>
+        </div>
+        <div class="container open-when-container">
+          <header class="chapter-header reveal-on-scroll">
+            <p class="section-kicker light-kicker">Chapter VII &middot; Sealed With Love</p>
+            <h2 class="section-title promises-title" id="open-when-heading">Open When Letters</h2>
+            <p class="section-subtitle promises-subtitle"><em>Little Letters for Different Moments 💌</em></p>
+            <div class="promises-heart-divider" aria-hidden="true">
+              <span></span>
+              <svg class="pulsing-heart" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              <span></span>
+            </div>
+            <p class="chapter-intro light-intro">
+              Tap any wax-sealed envelope to break the seal and read a note written just for that moment.
+            </p>
+            <p class="letters-progress-line" id="letters-progress-text" aria-live="polite">
+              0 of 6 letters opened
+            </p>
+          </header>
+
+          <div class="envelopes-grid" id="envelopes-grid" data-testid="envelopes-grid"></div>
+        </div>
+      </section>
+
+      <!-- Chapter VIII — A Secret Message -->
+      <section class="section secret-section" id="secret-message" aria-labelledby="secret-heading">
+        <div class="secret-atmosphere" aria-hidden="true">
+          <span class="secret-glow secret-glow-1"></span>
+          <span class="secret-glow secret-glow-2"></span>
+        </div>
+        <div class="container secret-container">
+          <header class="chapter-header reveal-on-scroll">
+            <p class="section-kicker light-kicker">Chapter VIII &middot; One Final Surprise</p>
+            <h2 class="section-title promises-title" id="secret-heading">A Secret Message</h2>
+            <p class="section-subtitle promises-subtitle"><em>One Last Surprise, My Queen 🎁</em></p>
+          </header>
+
+          <div class="secret-stage reveal-on-scroll" id="secret-stage" data-state="sealed">
+            <!-- Locked / Sealed keepsake cover -->
+            <div class="secret-cover" id="secret-cover">
+              <div class="secret-emblem" aria-hidden="true">
+                <span class="secret-ring secret-ring-1"></span>
+                <span class="secret-ring secret-ring-2"></span>
+                <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </div>
+              <p class="secret-cover-title">Sealed Just for You</p>
+              <p class="secret-cover-note">
+                A quiet note about love, gratitude, our future dreams, and forever &mdash; waiting at the very end of our story.
+              </p>
+              <button
+                type="button"
+                class="btn-primary secret-unlock-btn"
+                id="secret-unlock-btn"
+                aria-expanded="false"
+                aria-controls="secret-letter-panel"
+              >
+                Open Secret Message
+              </button>
+            </div>
+
+            <!-- Revealed parchment message -->
+            <div class="secret-letter-panel" id="secret-letter-panel" hidden>
+              <div class="secret-letter-ornament" aria-hidden="true">
+                <svg viewBox="0 0 64 36" width="40" height="23" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 29L11 10l12 10 9-14 9 14 12-10 5 19H6z" />
+                  <path d="M10 33h44" />
+                </svg>
+              </div>
+              <h3 class="secret-letter-salutation">My Dearest Queen,</h3>
+              <div class="secret-letter-body">
+                <p>
+                  Thank you for being the gentlest part of my days, the quiet reason behind my hardest work, and the smile I carry with me even on difficult mornings. Meeting you on 20 June 2025 became the start of a story I will treasure for my whole life.
+                </p>
+                <p>
+                  I don't just love who you are today &mdash; I love the strong, radiant, independent woman you are becoming. I promise to keep walking beside you through every season, celebrating your wins, holding space for your soft days, and protecting the peace inside your heart.
+                </p>
+                <p>
+                  When I picture our tomorrow, I see a home filled with laughter, a dream we built together with our own hands, journeys across new places, and two hearts that still choose each other gently every single day. No matter how many years pass, you will always be my Queen, my home, and my favorite story.
+                </p>
+                <p class="secret-letter-highlight">
+                  21 Years of Memories, 22 Beautiful Promises and a Lifetime of Dreams to Fulfil Together! ❤️♾️
+                </p>
+              </div>
+              <p class="secret-letter-signoff">
+                Forever yours, with all my love &amp; gratitude.
+              </p>
+              <button
+                type="button"
+                class="btn-secondary secret-reseal-btn"
+                id="secret-reseal-btn"
+              >
+                Seal Message Again
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Sign-off -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-heart" aria-hidden="true">
+          <svg class="pulsing-heart" viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+
+        <p class="signoff-primary">LOVE YOU SO MUCH!</p>
+        <p class="signoff-forever"><em>Forever Yours&hellip;</em></p>
+        <p class="signoff-care">With lots of love, care &amp; promises</p>
+
+        <div class="footer-rule" aria-hidden="true"></div>
+
+        <p class="signoff-final">
+          <em>21 Years of Memories, 22 Beautiful Promises and a Lifetime of Dreams to Fulfil Together!</em>
+        </p>
+
+        <div class="footer-links-row">
+          <button
+            type="button"
+            class="footer-action-link"
+            id="celebrate-again-btn"
+            data-open-gift
+          >
+            Celebrate Again
+          </button>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <a href="#promises" class="footer-action-link">22 Promises</a>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <a href="#my-vows" class="footer-action-link">My Vows</a>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <a href="#future-dreams" class="footer-action-link">Our Dreams</a>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <a href="#open-when" class="footer-action-link">Open When</a>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <a href="#secret-message" class="footer-action-link">Secret Message</a>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <a href="#top" class="footer-action-link">Back to Top</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Compact floating utility controls (music toggle OFF by default + back-to-top) -->
+    <div class="floating-controls" aria-label="Page controls">
+      <button
+        type="button"
+        class="utility-btn"
+        id="music-toggle"
+        aria-pressed="false"
+        aria-label="Play gentle ambient birthday music"
+        title="Toggle gentle background music"
+      >
+        <svg class="icon-music-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+          <line x1="3" y1="3" x2="21" y2="21" />
+        </svg>
+        <svg class="icon-music-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+        <span class="utility-label" id="music-label">Music Off</span>
+      </button>
+
+      <button
+        type="button"
+        class="utility-btn utility-btn-icon"
+        id="back-to-top"
+        aria-label="Back to top"
+        title="Back to top"
+        hidden
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5M6 11l6-6 6 6" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Accessible toast message region -->
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Interactive Open When Letter Reader Modal -->
+    <div
+      class="story-modal"
+      id="letter-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="letter-modal-title"
+      hidden
+    >
+      <div class="story-modal-backdrop" data-close-modal="letter-modal"></div>
+      <div class="story-modal-sheet letter-sheet" role="document">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="letter-modal"
+          aria-label="Close letter"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <p class="modal-kicker" id="letter-modal-kicker">Letter 01 of 06</p>
+        <h3 class="modal-title" id="letter-modal-title">Open When You Miss Me</h3>
+        <div class="ornament-rule centered-rule" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor">
+            <path d="M10 17.5s-7-4.4-7-9.4a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8.1c0 5-7 9.4-7 9.4z" />
+          </svg>
+          <span></span>
+        </div>
+        <div class="modal-letter-body" id="letter-modal-body"></div>
+        <p class="modal-signoff">Always yours, with love.</p>
+        <div class="modal-nav-row">
+          <button type="button" class="btn-secondary modal-nav-btn" id="letter-prev-btn">
+            Previous Letter
+          </button>
+          <button type="button" class="btn-secondary modal-nav-btn" id="letter-next-btn">
+            Next Letter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Optional canvas-confetti CDN with built-in offline canvas fallback in script.js -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
+      defer
+    ></script>
+    <script src="./script.js" defer></script>
+  </body>
+</html>
