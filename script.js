@@ -576,40 +576,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       card.innerHTML = `
         <div class="promise-card-inner">
           <div class="promise-face promise-front">
-            <div class="promise-card-top">
-              <span class="promise-num">${promise.number}</span>
-              <span class="promise-emoji" aria-hidden="true">${promise.emoji}</span>
-            </div>
-            <h3 class="promise-title">${escapeHtml(promise.title)}</h3>
-            <p class="promise-text">${escapeHtml(promise.text)}</p>
-            <div class="promise-actions">
-              <button
-                type="button"
-                class="promise-action-btn seal-btn"
-                data-action="seal"
-                data-id="${promise.id}"
-                aria-pressed="${isSealed ? 'true' : 'false'}"
-                aria-label="${isSealed ? `Unseal promise ${promise.number}` : `Seal promise ${promise.number}`}"
-              >
-                ${isSealed ? 'Sealed &#10003;' : 'Seal Promise'}
-              </button>
-              <button
-                type="button"
-                class="promise-action-btn flip-btn"
-                data-action="flip"
-                data-id="${promise.id}"
-                aria-label="Flip promise ${promise.number} card"
-              >
-                Flip Card
-              </button>
-            </div>
-          </div>
-
-          <div class="promise-face promise-back" aria-hidden="true">
-            <div>
+            <div class="promise-cover-body">
               <div class="promise-card-top">
                 <span class="promise-num">${promise.number}</span>
-                <span class="promise-emoji" aria-hidden="true">${promise.emoji}</span>
               </div>
               ${createHeartSvg()}
               <h3 class="back-title">${escapeHtml(promise.title)}</h3>
@@ -623,6 +592,36 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
                 data-action="seal"
                 data-id="${promise.id}"
                 aria-pressed="${isSealed ? 'true' : 'false'}"
+                aria-label="${isSealed ? `Unseal promise ${promise.number}` : `Seal promise ${promise.number}`}"
+              >
+                ${isSealed ? 'Sealed &#10003;' : 'Seal Promise'}
+              </button>
+              <button
+                type="button"
+                class="promise-action-btn flip-btn"
+                data-action="flip"
+                data-id="${promise.id}"
+                aria-label="Open promise ${promise.number} details"
+              >
+                Open Promise
+              </button>
+            </div>
+          </div>
+
+          <div class="promise-face promise-back" aria-hidden="true">
+            <div class="promise-card-top">
+              <span class="promise-num">${promise.number}</span>
+              <span class="promise-emoji" aria-hidden="true">${promise.emoji}</span>
+            </div>
+            <h3 class="promise-title">${escapeHtml(promise.title)}</h3>
+            <p class="promise-text">${escapeHtml(promise.text)}</p>
+            <div class="promise-actions">
+              <button
+                type="button"
+                class="promise-action-btn seal-btn"
+                data-action="seal"
+                data-id="${promise.id}"
+                aria-pressed="${isSealed ? 'true' : 'false'}"
                 tabindex="-1"
                 aria-label="${isSealed ? `Unseal promise ${promise.number}` : `Seal promise ${promise.number}`}"
               >
@@ -634,9 +633,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
                 data-action="flip"
                 data-id="${promise.id}"
                 tabindex="-1"
-                aria-label="Return to front of promise ${promise.number}"
+                aria-label="Close promise ${promise.number} details"
               >
-                Back
+                Close
               </button>
             </div>
           </div>
@@ -662,7 +661,17 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   function handleGridClick(event) {
     if (!(event.target instanceof Element)) return;
     const btn = event.target.closest('button[data-action]');
-    if (!btn) return;
+    if (!btn) {
+      // Allow clicking anywhere on a closed heart cover to open the detailed promise
+      const frontFace = event.target.closest('.promise-front');
+      const card = frontFace ? frontFace.closest('.promise-card') : null;
+      if (!card) return;
+      const id = Number(card.dataset.promiseId);
+      if (!id) return;
+      state.flippedIds.add(id);
+      syncCardFlip(id);
+      return;
+    }
     const action = btn.dataset.action;
     const id = Number(btn.dataset.id);
     if (!id) return;
@@ -2290,14 +2299,129 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     });
   }
 
+  function clearLetterFx() {
+    const innerFx = document.getElementById('letter-fx-layer');
+    const backdropFx = document.getElementById('letter-backdrop-fx');
+    if (innerFx) innerFx.innerHTML = '';
+    if (backdropFx) backdropFx.innerHTML = '';
+  }
+
+  function triggerLetterOpenAnimation(sheet) {
+    if (!sheet) return;
+    const innerFx = document.getElementById('letter-fx-layer');
+    const backdropFx = document.getElementById('letter-backdrop-fx');
+    const reduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    sheet.classList.remove('is-unfolding');
+    // Force reflow so switching Previous/Next replays the unfold + sheen + line reveals
+    void sheet.offsetWidth;
+    sheet.classList.add('is-unfolding');
+
+    if (reduced) {
+      clearLetterFx();
+      return;
+    }
+
+    clearLetterFx();
+    const isMobile = window.innerWidth <= 580;
+
+    // 1. Soft hearts, blush rose petals & golden sparkles blooming inside the letter paper
+    if (innerFx) {
+      const heartColors = ['#b63b64', '#d8668b', '#e588a4', '#9e2c52'];
+      const petalGradients = [
+        'linear-gradient(145deg, #fbe0e8 0%, #e48aa5 100%)',
+        'linear-gradient(145deg, #f9d1de 0%, #d46d8d 100%)',
+        'linear-gradient(145deg, #fdeef2 0%, #e9b1c2 100%)',
+      ];
+      const count = isMobile ? 14 : 22;
+
+      for (let i = 0; i < count; i += 1) {
+        const el = document.createElement('span');
+        const roll = i % 3;
+        const fromCenter = i < 10;
+        const startX = fromCenter ? 32 + Math.random() * 36 : 8 + Math.random() * 84;
+        const startY = fromCenter ? 14 + Math.random() * 20 : 28 + Math.random() * 62;
+        const driftX = (Math.random() - 0.5) * (fromCenter ? 170 : 90);
+        const driftY = -(85 + Math.random() * 145);
+        const rot = (Math.random() - 0.5) * 260;
+        const delay = fromCenter ? Math.random() * 260 : 120 + Math.random() * 620;
+        const dur = 1900 + Math.random() * 1200;
+
+        if (roll === 0) {
+          el.className = 'letter-fx-particle is-heart';
+          el.textContent = '♥';
+          el.style.setProperty('--color', heartColors[i % heartColors.length]);
+          el.style.setProperty('--size', `${13 + Math.random() * 12}px`);
+          el.style.setProperty('--peak-opacity', '0.68');
+          el.style.setProperty('--mid-opacity', '0.45');
+        } else if (roll === 1) {
+          el.className = 'letter-fx-particle is-petal';
+          el.style.setProperty('--color', petalGradients[i % petalGradients.length]);
+          el.style.setProperty('--size', `${10 + Math.random() * 8}px`);
+          el.style.setProperty('--peak-opacity', '0.72');
+          el.style.setProperty('--mid-opacity', '0.48');
+        } else {
+          el.className = 'letter-fx-particle is-sparkle';
+          el.textContent = '✦';
+          el.style.setProperty('--color', i % 2 === 0 ? '#c8a26a' : '#e3c99b');
+          el.style.setProperty('--size', `${11 + Math.random() * 10}px`);
+          el.style.setProperty('--peak-opacity', '0.78');
+          el.style.setProperty('--mid-opacity', '0.52');
+        }
+
+        el.style.setProperty('--x', `${startX.toFixed(1)}%`);
+        el.style.setProperty('--y', `${startY.toFixed(1)}%`);
+        el.style.setProperty('--tx', `${driftX.toFixed(0)}px`);
+        el.style.setProperty('--ty', `${driftY.toFixed(0)}px`);
+        el.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
+        el.style.setProperty('--delay', `${delay.toFixed(0)}ms`);
+        el.style.setProperty('--dur', `${dur.toFixed(0)}ms`);
+        el.style.setProperty('--scale', (0.85 + Math.random() * 0.45).toFixed(2));
+        innerFx.appendChild(el);
+      }
+    }
+
+    // 2. Romantic hearts & sparkles radiating around the opened letter in the candlelight
+    if (backdropFx) {
+      const outerCount = isMobile ? 10 : 18;
+      for (let i = 0; i < outerCount; i += 1) {
+        const el = document.createElement('span');
+        const isSparkle = i % 3 === 2;
+        const leftSide = i % 2 === 0;
+        const startX = leftSide
+          ? 6 + Math.random() * 24
+          : 70 + Math.random() * 24;
+        const startY = 24 + Math.random() * 64;
+        const driftX = (leftSide ? -1 : 1) * (18 + Math.random() * 58);
+        const driftY = -(120 + Math.random() * 170);
+
+        el.className = `letter-fx-particle is-ambient ${isSparkle ? 'is-sparkle' : 'is-heart'}`;
+        el.textContent = isSparkle ? '✦' : '♥';
+        el.style.setProperty('--color', isSparkle ? '#f0d8a8' : '#f1a7b8');
+        el.style.setProperty('--size', `${isSparkle ? 14 + Math.random() * 12 : 16 + Math.random() * 14}px`);
+        el.style.setProperty('--x', `${startX.toFixed(1)}%`);
+        el.style.setProperty('--y', `${startY.toFixed(1)}%`);
+        el.style.setProperty('--tx', `${driftX.toFixed(0)}px`);
+        el.style.setProperty('--ty', `${driftY.toFixed(0)}px`);
+        el.style.setProperty('--rot', `${((Math.random() - 0.5) * 180).toFixed(0)}deg`);
+        el.style.setProperty('--delay', `${(100 + Math.random() * 520).toFixed(0)}ms`);
+        el.style.setProperty('--dur', `${(2200 + Math.random() * 1400).toFixed(0)}ms`);
+        el.style.setProperty('--scale', (0.85 + Math.random() * 0.4).toFixed(2));
+        backdropFx.appendChild(el);
+      }
+    }
+  }
+
   /* Accessible Modal Controllers (Letters & Memory Notes) */
   function openLetterModal(id, triggerEl) {
     const modal = document.getElementById('letter-modal');
+    const sheet = modal ? modal.querySelector('.letter-sheet') : null;
     const kicker = document.getElementById('letter-modal-kicker');
     const title = document.getElementById('letter-modal-title');
     const body = document.getElementById('letter-modal-body');
     const letter = OPEN_WHEN_LETTERS.find((item) => item.id === id);
-    if (!modal || !letter || !kicker || !title || !body) return;
+    if (!modal || !sheet || !letter || !kicker || !title || !body) return;
 
     state.activeLetterId = letter.id;
     if (triggerEl) state.lastFocusedElement = triggerEl;
@@ -2308,10 +2432,21 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
     kicker.textContent = `Letter ${letter.number} of ${String(OPEN_WHEN_LETTERS.length).padStart(2, '0')}`;
     title.textContent = letter.title;
-    body.innerHTML = letter.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+    body.innerHTML = letter.paragraphs
+      .map(
+        (p, index) =>
+          `<p style="--line-delay: ${280 + index * 115}ms">${escapeHtml(p)}</p>`
+      )
+      .join('');
+
+    const signoffDelay = 320 + letter.paragraphs.length * 115;
+    sheet.style.setProperty('--signoff-delay', `${signoffDelay}ms`);
+    sheet.style.setProperty('--nav-delay', `${signoffDelay + 90}ms`);
 
     modal.hidden = false;
     document.body.classList.add('has-modal-open');
+    triggerLetterOpenAnimation(sheet);
+
     const closeBtn = modal.querySelector('.modal-close-btn');
     if (closeBtn) closeBtn.focus();
   }
@@ -2320,6 +2455,11 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     const modal = document.getElementById(modalId);
     if (!modal || modal.hidden) return;
     modal.hidden = true;
+    if (modalId === 'letter-modal') {
+      clearLetterFx();
+      const sheet = modal.querySelector('.letter-sheet');
+      if (sheet) sheet.classList.remove('is-unfolding');
+    }
     const anyOpen = document.querySelector('.story-modal:not([hidden])');
     if (!anyOpen) {
       document.body.classList.remove('has-modal-open');

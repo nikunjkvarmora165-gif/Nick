@@ -1202,14 +1202,27 @@ a {
   100% { background-position: 0% 50%; }
 }
 
-/* Back face — luminous warm ivory & blush keepsake letter reveal */
+/* Front face (closed) — soft romantic light pink heart cover */
+.promise-front {
+  justify-content: space-between;
+  text-align: center;
+  cursor: pointer;
+}
+
+.promise-cover-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Back face (opened) — luminous warm ivory & blush full promise write-up */
 .promise-back {
   transform: rotateY(180deg);
   background:
     radial-gradient(circle at 50% 28%, rgba(255, 253, 250, 0.98) 0%, rgba(246, 229, 222, 0.98) 100%);
   color: var(--plum-deep);
   justify-content: space-between;
-  text-align: center;
+  text-align: left;
   border-color: rgba(200, 162, 106, 0.78);
   box-shadow: 0 18px 44px rgba(10, 2, 7, 0.45);
 }
@@ -2842,6 +2855,276 @@ body.has-modal-open {
   gap: 12px;
 }
 
+/* Romantic Opening Animations Inside & Around Open When Letters */
+.letter-backdrop-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.letter-sheet {
+  position: relative;
+  z-index: 2;
+  overflow-x: hidden;
+  perspective: 1200px;
+  transform-origin: center bottom;
+}
+
+.letter-sheet > :not(.letter-fx-layer):not(.letter-sheen):not(.modal-close-btn) {
+  position: relative;
+  z-index: 2;
+}
+
+.letter-sheet .modal-close-btn {
+  z-index: 5;
+}
+
+.letter-sheet.is-unfolding {
+  animation: letterUnfold 640ms var(--ease-out-expo) both;
+}
+
+@keyframes letterUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.9) rotateX(10deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.012) rotateX(-1.2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+/* Soft diagonal champagne-gold sheen gliding across the paper */
+.letter-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.letter-sheen::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    118deg,
+    transparent 36%,
+    rgba(243, 214, 162, 0.28) 49%,
+    rgba(255, 250, 244, 0.45) 52%,
+    transparent 64%
+  );
+  transform: translateX(-120%);
+  opacity: 0;
+}
+
+.letter-sheet.is-unfolding .letter-sheen::before {
+  animation: letterSheenSweep 1.15s var(--ease-out-expo) 120ms both;
+}
+
+@keyframes letterSheenSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+}
+
+/* Inside-paper floating hearts, rose petals & gold sparkles */
+.letter-fx-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.letter-fx-particle {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 55%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: var(--color, #c44c72);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: letterParticleFloat var(--dur, 2.2s) cubic-bezier(0.18, 0.72, 0.25, 1) var(--delay, 0ms) both;
+}
+
+.letter-fx-particle.is-heart {
+  font-size: var(--size, 18px);
+  text-shadow: 0 2px 10px rgba(166, 58, 89, 0.28);
+}
+
+.letter-fx-particle.is-sparkle {
+  font-size: var(--size, 14px);
+  color: var(--color, #c8a26a);
+  text-shadow: 0 0 10px rgba(227, 201, 155, 0.72);
+}
+
+.letter-fx-particle.is-petal {
+  width: var(--size, 13px);
+  height: calc(var(--size, 13px) * 1.38);
+  border-radius: 75% 18% 72% 24%;
+  background: var(--color, linear-gradient(145deg, #f7cad8 0%, #dc7b98 100%));
+  box-shadow: 0 3px 10px rgba(166, 58, 89, 0.16);
+}
+
+.letter-fx-particle.is-ambient {
+  animation-name: letterAmbientDrift;
+}
+
+@keyframes letterParticleFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(0, 12px, 0) scale(0.35) rotate(0deg);
+  }
+  18% {
+    opacity: var(--peak-opacity, 0.85);
+    transform: translate(-50%, -50%) translate3d(calc(var(--tx, 0px) * 0.25), calc(var(--ty, -120px) * 0.22), 0) scale(var(--scale, 1)) rotate(calc(var(--rot, 120deg) * 0.25));
+  }
+  72% {
+    opacity: var(--mid-opacity, 0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(var(--tx, 0px), var(--ty, -160px), 0) scale(calc(var(--scale, 1) * 0.72)) rotate(var(--rot, 180deg));
+  }
+}
+
+@keyframes letterAmbientDrift {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(0, 20px, 0) scale(0.4) rotate(0deg);
+  }
+  20% {
+    opacity: 0.92;
+  }
+  78% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(var(--tx, 0px), var(--ty, -220px), 0) scale(calc(var(--scale, 1) * 0.85)) rotate(var(--rot, 240deg));
+  }
+}
+
+/* Wax Seal Heart Medallion at the Top of the Letter */
+.letter-seal-emblem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #b33860 0%, #7d1e3e 72%, #501126 100%);
+  border: 2px solid #e9cb94;
+  color: #fff6e6;
+  box-shadow: 0 10px 24px rgba(107, 26, 54, 0.34);
+}
+
+.letter-sheet.is-unfolding .letter-seal-emblem {
+  animation: letterSealPop 660ms var(--ease-out-expo) 80ms both;
+}
+
+@keyframes letterSealPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.1) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.letter-seal-heart {
+  animation: heartbeat 2.2s ease-in-out infinite;
+}
+
+.letter-seal-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 162, 106, 0.62);
+  pointer-events: none;
+  animation: letterSealRipple 2.4s ease-out infinite;
+}
+
+.letter-seal-ring-2 {
+  animation-delay: 1.2s;
+}
+
+@keyframes letterSealRipple {
+  0% {
+    opacity: 0.78;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.62);
+  }
+}
+
+/* Staggered Reveals for Title, Paragraphs & Signoff */
+.letter-sheet.is-unfolding .modal-kicker {
+  animation: letterLineReveal 500ms var(--ease-out-expo) 120ms both;
+}
+
+.letter-sheet.is-unfolding .modal-title {
+  animation: letterLineReveal 560ms var(--ease-out-expo) 180ms both;
+}
+
+.letter-sheet.is-unfolding .letter-ornament {
+  animation: letterLineReveal 540ms var(--ease-out-expo) 230ms both;
+}
+
+.letter-sheet.is-unfolding .modal-letter-body p {
+  animation: letterLineReveal 600ms var(--ease-out-expo) var(--line-delay, 280ms) both;
+}
+
+.letter-sheet.is-unfolding .modal-signoff {
+  animation: letterLineReveal 620ms var(--ease-out-expo) var(--signoff-delay, 620ms) both;
+}
+
+.letter-sheet.is-unfolding .modal-nav-row {
+  animation: letterLineReveal 580ms var(--ease-out-expo) var(--nav-delay, 700ms) both;
+}
+
+@keyframes letterLineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Responsive Adjustments for Chapters V–VIII */
 @media (max-width: 1024px) {
   .dreams-grid,
@@ -2884,8 +3167,10 @@ body.has-modal-open {
   *,
   *::before,
   *::after {
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
 
@@ -2897,7 +3182,15 @@ body.has-modal-open {
   .hero-meta,
   .stagger-line,
   .reveal-on-scroll,
-  .promise-card {
+  .promise-card,
+  .letter-sheet,
+  .letter-seal-emblem,
+  .letter-sheet .modal-kicker,
+  .letter-sheet .modal-title,
+  .letter-sheet .letter-ornament,
+  .letter-sheet .modal-letter-body p,
+  .letter-sheet .modal-signoff,
+  .letter-sheet .modal-nav-row {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -2908,6 +3201,10 @@ body.has-modal-open {
 
   .glow-orb,
   .secret-ring,
+  .letter-seal-ring,
+  .letter-sheen,
+  .letter-fx-layer,
+  .letter-backdrop-fx,
   .footer-heart::before,
   .footer-heart::after,
   .btn-primary::after,
